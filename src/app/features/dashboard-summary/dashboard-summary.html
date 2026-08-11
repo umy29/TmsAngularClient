@@ -1,0 +1,8 @@
+<div class="summary-widget">
+  <h3>Enrollment Summary</h3>
+  <p>Total enrollments: <strong>{{ store.entities().length }}</strong></p>
+  <p>Pending approvals: <strong>{{ store.pendingCount() }}</strong></p>
+  @if (store.isLoading()) {
+    <p>Refreshing...</p>
+  }
+</div>

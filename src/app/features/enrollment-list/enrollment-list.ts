@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { EnrollmentStore } from '../../store/enrollment.store';
 
 @Component({
@@ -7,12 +7,8 @@ import { EnrollmentStore } from '../../store/enrollment.store';
   templateUrl: './enrollment-list.html',
   styleUrl: './enrollment-list.scss',
 })
-export class EnrollmentListComponent implements OnInit {
+export class EnrollmentListComponent {
   store = inject(EnrollmentStore);
-
-  ngOnInit() {
-    this.store.loadEnrollments();
-  }
 
   onApprove(id: string) {
     this.store.approveEnrollment(id);

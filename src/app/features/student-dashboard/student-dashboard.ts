@@ -3,12 +3,14 @@ import { toSignal } from "@angular/core/rxjs-interop";
 import { CourseCardComponent } from "../../ui/course-card/course-card";
 import { Course } from "../../models/course.model";
 import { CourseService } from "../../services/course";
+import { DashboardSummaryComponent } from "../dashboard-summary/dashboard-summary";
+import { RouterLink } from "@angular/router";
 import { catchError, of, tap } from "rxjs";
 
 @Component({
   selector: "app-student-dashboard",
   standalone: true,
-  imports: [CourseCardComponent],
+  imports: [CourseCardComponent, DashboardSummaryComponent, RouterLink],
   templateUrl: "./student-dashboard.html",
   styleUrl: "./student-dashboard.scss",
 })
