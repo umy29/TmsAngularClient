@@ -1,0 +1,14 @@
+<div class="chart">
+  <h3>Enrollment Analytics</h3>
+  <div class="bar-chart">
+    <div class="bar approved" [style.height.px]="approved * 10">
+      <span>Approved: {{ approved }}</span>
+    </div>
+    <div class="bar pending" [style.height.px]="pending * 10">
+      <span>Pending: {{ pending }}</span>
+    </div>
+    <div class="bar rejected" [style.height.px]="rejected * 10">
+      <span>Rejected: {{ rejected }}</span>
+    </div>
+  </div>
+</div>
