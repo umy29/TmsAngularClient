@@ -12,8 +12,9 @@ import {
   updateEntity,
 } from '@ngrx/signals/entities';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { pipe, concatMap, tap, catchError, EMPTY } from 'rxjs';
+import { pipe, concatMap, tap, catchError, EMPTY, switchMap } from 'rxjs';
 import { EnrollmentService } from '../services/enrollment';
+import { LiveSyncService } from '../services/live-sync';
 import { Enrollment } from '../models/enrollment.model';
 
 export const EnrollmentStore = signalStore(
@@ -25,7 +26,11 @@ export const EnrollmentStore = signalStore(
       () => store.entities().filter((e) => e.status === 'Pending').length,
     ),
   })),
-  withMethods((store, api = inject(EnrollmentService)) => ({
+  withMethods((
+    store,
+    api = inject(EnrollmentService),
+    sync = inject(LiveSyncService),
+  ) => ({
     loadEnrollments: rxMethod<void>(
       pipe(
         tap(() => patchState(store, { isLoading: true, error: null })),
@@ -49,7 +54,7 @@ export const EnrollmentStore = signalStore(
         }),
         concatMap((id) =>
           api.approve(id).pipe(
-            catchError((err) => {
+            catchError(() => {
               patchState(store, updateEntity({ id, changes: { status: 'Pending' } }));
               patchState(store, {
                 error: 'Server rejected the approval. Check enrollment constraints.',
@@ -58,6 +63,18 @@ export const EnrollmentStore = signalStore(
             }),
           ),
         ),
+      ),
+    ),
+    listenForLiveUpdates: rxMethod<void>(
+      pipe(
+        tap(() => sync.connect()),
+        switchMap(() => sync.events$),
+        tap((event) => {
+          patchState(
+            store,
+            updateEntity({ id: event.id, changes: { status: event.status } }),
+          );
+        }),
       ),
     ),
   })),
