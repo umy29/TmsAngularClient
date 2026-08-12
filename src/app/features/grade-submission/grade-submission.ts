@@ -5,7 +5,8 @@ import {
   ReactiveFormsModule,
 } from '@angular/forms';
 import { Subject } from 'rxjs';
-import { exhaustMap, takeUntilDestroyed } from 'rxjs/operators';
+import { exhaustMap } from 'rxjs/operators';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -53,11 +54,11 @@ export class GradeSubmissionComponent {
         takeUntilDestroyed(),
       )
       .subscribe({
-        next: (result) => {
+        next: (result: { id: string; success: boolean }) => {
           this.isSubmitting = false;
           this.submissionStatus = `Grade saved successfully! Record ID: ${result.id}`;
         },
-        error: (err) => {
+        error: (err: Error) => {
           this.isSubmitting = false;
           this.submissionStatus = `Submission failed: ${err.message || 'Server error'}`;
         },
