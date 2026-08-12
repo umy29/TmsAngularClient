@@ -10,9 +10,10 @@ import { EnrollmentStore } from './store/enrollment.store';
 })
 export class App implements OnInit {
   protected readonly title = signal('tms-client');
-  private enrollmentStore = inject(EnrollmentStore);
+  private store = inject(EnrollmentStore);
 
   ngOnInit() {
-    this.enrollmentStore.loadEnrollments();
+    this.store.loadEnrollments();
+    this.store.listenForLiveUpdates();
   }
 }
