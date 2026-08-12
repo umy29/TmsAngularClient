@@ -6,7 +6,7 @@ import { Course, CourseDetail, PagedResponse } from "../models/course.model";
 @Injectable({ providedIn: "root" })
 export class CourseService {
   private http = inject(HttpClient);
-  private baseUrl = "http://localhost:5286/api/v1/courses";
+  private baseUrl = "/api/v1/courses";
 
   getAll() {
     return this.http
