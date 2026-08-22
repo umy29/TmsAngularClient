@@ -1,0 +1,42 @@
+<div class="login-wrapper">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <mat-card-title>TMS Login</mat-card-title>
+      <mat-card-subtitle>Sign in with your admin credentials</mat-card-subtitle>
+    </mat-card-header>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <mat-card-content>
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Username</mat-label>
+          <input matInput formControlName="username" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" formControlName="password" />
+        </mat-form-field>
+
+        @if (error()) {
+          <p class="error">{{ error() }}</p>
+        }
+
+        @if (isSubmitting()) {
+          <div class="flex justify-center py-2">
+            <mat-spinner diameter="32"></mat-spinner>
+          </div>
+        }
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="form.invalid || isSubmitting()">
+          Sign In
+        </button>
+      </mat-card-actions>
+    </form>
+  </mat-card>
+</div>
