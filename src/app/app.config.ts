@@ -7,6 +7,7 @@ import {
 } from "@angular/common/http";
 import { provideAnimations } from "@angular/platform-browser/animations";
 import { credentialsInterceptor } from "./interceptors/credentials.interceptor";
+import { errorInterceptor } from "./interceptors/error.interceptor";
 import { routes } from "./app.routes";
 
 export const appConfig: ApplicationConfig = {
@@ -14,7 +15,7 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(
-      withInterceptors([credentialsInterceptor]),
+      withInterceptors([credentialsInterceptor, errorInterceptor]),
       withXsrfConfiguration({
         cookieName: "XSRF-TOKEN",
         headerName: "X-XSRF-TOKEN",
