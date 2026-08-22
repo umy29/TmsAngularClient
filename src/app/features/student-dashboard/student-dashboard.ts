@@ -1,11 +1,10 @@
-import { Component, signal, computed, inject } from "@angular/core";
-import { toSignal } from "@angular/core/rxjs-interop";
+import { Component, signal, computed, inject, OnInit } from "@angular/core";
 import { CourseCardComponent } from "../../ui/course-card/course-card";
-import { Course } from "../../models/course.model";
-import { CourseService } from "../../services/course";
 import { DashboardSummaryComponent } from "../dashboard-summary/dashboard-summary";
 import { RouterLink } from "@angular/router";
-import { catchError, of, tap } from "rxjs";
+import { CourseStore } from "../../store/course.store";
+import { Course } from "../../models/course.model";
+import { AuthService } from "../../services/auth";
 
 @Component({
   selector: "app-student-dashboard",
@@ -14,13 +13,14 @@ import { catchError, of, tap } from "rxjs";
   templateUrl: "./student-dashboard.html",
   styleUrl: "./student-dashboard.scss",
 })
-export class StudentDashboardComponent {
-  private api = inject(CourseService);
+export class StudentDashboardComponent implements OnInit {
+  private courseStore = inject(CourseStore);
+  private auth = inject(AuthService);
 
-  studentName = signal("Liya Kebede");
+  studentName = computed(() =>
+    this.auth.currentUser()?.displayName ?? "Guest",
+  );
   earnedCredits = signal(45);
-  isLoading = signal(true);
-  loadError = signal(false);
 
   graduationStatus = computed(() =>
     this.earnedCredits() >= 120 ? "Eligible for Graduation" : "In Progress",
@@ -28,20 +28,13 @@ export class StudentDashboardComponent {
 
   selectedCourse = signal<Course | null>(null);
 
-  courses = toSignal(
-    this.api.getAll().pipe(
-      tap(() => {
-        this.isLoading.set(false);
-        this.loadError.set(false);
-      }),
-      catchError(() => {
-        this.isLoading.set(false);
-        this.loadError.set(true);
-        return of([] as Course[]);
-      }),
-    ),
-    { initialValue: [] as Course[] },
-  );
+  courses = this.courseStore.entities;
+  isLoading = this.courseStore.isLoading;
+  loadError = this.courseStore.error;
+
+  ngOnInit() {
+    this.courseStore.loadCourses();
+  }
 
   registerForClass() {
     this.earnedCredits.update((c) => c + 3);
@@ -50,5 +43,9 @@ export class StudentDashboardComponent {
   handleEnroll(course: Course) {
     this.selectedCourse.set(course);
     console.log("Enrollment requested for:", course.title);
+  }
+
+  handleDelete(course: Course) {
+    this.courseStore.deleteCourse(course.id);
   }
 }

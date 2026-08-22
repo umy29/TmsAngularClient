@@ -15,13 +15,14 @@
 @if (isLoading()) {
   <div class="spinner">Fetching courses from the server...</div>
 } @else if (loadError()) {
-  <div class="error">
-    Could not load courses. Make sure your .NET API is running.
-  </div>
+  <div class="error">{{ loadError() }}</div>
 } @else {
   <div class="grid">
     @for (course of courses(); track course.id) {
-      <tms-course-card [course]="course" (enrollClicked)="handleEnroll($event)" />
+      <div class="course-row">
+        <tms-course-card [course]="course" (enrollClicked)="handleEnroll($event)" />
+        <button class="delete-btn" (click)="handleDelete(course)">Delete</button>
+      </div>
     } @empty {
       <p>No courses are available this term.</p>
     }
