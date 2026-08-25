@@ -1,4 +1,5 @@
 import { Routes } from "@angular/router";
+import { authGuard, roleGuard } from "./guards/auth.guard";
 
 export const routes: Routes = [
   {
@@ -7,7 +8,15 @@ export const routes: Routes = [
       import("./features/login/login").then((m) => m.LoginComponent),
   },
   {
+    path: "unauthorized",
+    loadComponent: () =>
+      import("./features/unauthorized/unauthorized").then(
+        (m) => m.Unauthorized,
+      ),
+  },
+  {
     path: "dashboard",
+    canActivate: [authGuard],
     loadComponent: () =>
       import("./features/student-dashboard/student-dashboard").then(
         (m) => m.StudentDashboardComponent,
@@ -15,6 +24,7 @@ export const routes: Routes = [
   },
   {
     path: "instructor",
+    canActivate: [roleGuard("Instructor")],
     loadComponent: () =>
       import("./features/instructor-dashboard/instructor-dashboard").then(
         (m) => m.InstructorDashboardComponent,
@@ -22,6 +32,7 @@ export const routes: Routes = [
   },
   {
     path: "courses/:id",
+    canActivate: [authGuard],
     loadComponent: () =>
       import("./features/course-detail/course-detail").then(
         (m) => m.CourseDetailComponent,
@@ -29,6 +40,7 @@ export const routes: Routes = [
   },
   {
     path: "enroll",
+    canActivate: [authGuard],
     loadComponent: () =>
       import("./features/enrollment-form/enrollment-form").then(
         (m) => m.EnrollmentFormComponent,
@@ -36,6 +48,7 @@ export const routes: Routes = [
   },
   {
     path: "enrollments",
+    canActivate: [roleGuard("Instructor")],
     loadComponent: () =>
       import("./features/enrollment-list/enrollment-list").then(
         (m) => m.EnrollmentListComponent,
@@ -43,6 +56,7 @@ export const routes: Routes = [
   },
   {
     path: "grade-submission",
+    canActivate: [roleGuard("Instructor")],
     loadComponent: () =>
       import("./features/grade-submission/grade-submission").then(
         (m) => m.GradeSubmissionComponent,
@@ -50,3 +64,4 @@ export const routes: Routes = [
   },
   { path: "", redirectTo: "login", pathMatch: "full" },
 ];
+
