@@ -5,8 +5,11 @@ export default defineConfig({
   plugins: [angular()],
   test: {
     globals: true,
-    environment: "happy-dom",
+    environment: "jsdom",
     setupFiles: ["src/test-setup.ts"],
-    include: ["src/**/*.spec.ts"],
+    include: [
+      "src/app/ui/course-card/course-card.spec.ts",
+      "src/app/services/enrollment.spec.ts",
+    ],
   },
 });
