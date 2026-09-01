@@ -31,7 +31,7 @@ export class LoginComponent {
   error = signal('');
 
   form = this.fb.nonNullable.group({
-    email: ['admin@cotbe.edu.et', Validators.required],
+    email: ['jwt.test@cotbe.edu.et', Validators.required],
     password: ['Password123!', Validators.required],
   });
 
@@ -49,4 +49,6 @@ export class LoginComponent {
     }
   }
 }
+
+
 

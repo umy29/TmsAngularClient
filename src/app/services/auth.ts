@@ -17,7 +17,7 @@ export interface LoginRequest {
 @Injectable({ providedIn: "root" })
 export class AuthService {
   private http = inject(HttpClient);
-  private readonly base = environment.apiUrl + "/auth";
+  private readonly base = "/api/auth";
   private accessToken: string | null = null;
 
   currentUser = signal<TmsUser | null>(null);
