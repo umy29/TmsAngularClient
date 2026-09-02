@@ -17,7 +17,7 @@ export interface LoginRequest {
 @Injectable({ providedIn: "root" })
 export class AuthService {
   private http = inject(HttpClient);
-  private readonly base = "/api/auth";
+  private readonly base = "/api/v1/auth";
   private accessToken: string | null = null;
 
   currentUser = signal<TmsUser | null>(null);
@@ -64,3 +64,4 @@ export class AuthService {
     this.currentUser.set(null);
   }
 }
+

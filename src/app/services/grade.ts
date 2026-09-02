@@ -13,6 +13,7 @@ export class GradeService {
   private http = inject(HttpClient);
 
   postGrade(payload: GradePayload): Observable<{ id: string; success: boolean }> {
-    return this.http.post<{ id: string; success: boolean }>('/api/grades', payload);
+    return this.http.post<{ id: string; success: boolean }>('/api/v2/grades', payload);
   }
 }
+

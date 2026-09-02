@@ -2,13 +2,15 @@
   <h1>Welcome, {{ studentName() }}</h1>
   <p>Credits Earned: {{ earnedCredits() }}</p>
   <p>Graduation Status: {{ graduationStatus() }}</p>
-  <button (click)="registerForClass()">
-    Register for a Class (+3 credits)
-  </button>
+  <button (click)="registerForClass()">Register for a Class (+3 credits)</button>
   <a routerLink="/enrollments">View Enrollment List</a>
 </div>
 
 <tms-dashboard-summary />
+
+@if (enrollMessage()) {
+  <p class="enroll-message" role="status">{{ enrollMessage() }}</p>
+}
 
 <h2>Course Catalog</h2>
 
@@ -31,6 +33,6 @@
 
 @if (selectedCourse(); as picked) {
   <p class="selection-hint" role="status">
-    Last enrollment request: <strong>{{ picked.title }}</strong> ({{ picked.code }})
+    Last action: <strong>{{ picked.title }}</strong> ({{ picked.code }})
   </p>
 }

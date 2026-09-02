@@ -5,6 +5,7 @@ import { RouterLink } from "@angular/router";
 import { CourseStore } from "../../store/course.store";
 import { Course } from "../../models/course.model";
 import { AuthService } from "../../services/auth";
+import { EnrollmentService } from "../../services/enrollment";
 
 @Component({
   selector: "app-student-dashboard",
@@ -16,17 +17,17 @@ import { AuthService } from "../../services/auth";
 export class StudentDashboardComponent implements OnInit {
   private courseStore = inject(CourseStore);
   private auth = inject(AuthService);
+  private enrollmentService = inject(EnrollmentService);
 
-  studentName = computed(() =>
-    this.auth.currentUser()?.displayName ?? "Guest",
-  );
+  studentName = computed(() => this.auth.currentUser()?.displayName ?? "Guest");
   earnedCredits = signal(45);
 
   graduationStatus = computed(() =>
-    this.earnedCredits() >= 120 ? "Eligible for Graduation" : "In Progress",
+    this.earnedCredits() >= 120 ? "Eligible for Graduation" : "In Progress"
   );
 
   selectedCourse = signal<Course | null>(null);
+  enrollMessage = signal("");
 
   courses = this.courseStore.entities;
   isLoading = this.courseStore.isLoading;
@@ -42,7 +43,17 @@ export class StudentDashboardComponent implements OnInit {
 
   handleEnroll(course: Course) {
     this.selectedCourse.set(course);
-    console.log("Enrollment requested for:", course.title);
+    this.enrollMessage.set("Enrolling...");
+    this.enrollmentService.enroll(1, course.code).subscribe({
+      next: (result) => {
+        this.enrollMessage.set(`Successfully enrolled in ${course.title}!`);
+        this.courseStore.loadCourses();
+      },
+      error: (err) => {
+        const detail = err.error?.detail ?? err.error?.errors?.CourseCode?.[0] ?? "Enrollment failed.";
+        this.enrollMessage.set(`Error: ${detail}`);
+      }
+    });
   }
 
   handleDelete(course: Course) {

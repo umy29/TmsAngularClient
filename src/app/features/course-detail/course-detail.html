@@ -1,3 +1,18 @@
-<h1>Course Detail</h1>
-<p>Course ID: {{ id() }}</p>
-<a routerLink="/dashboard">Back to Dashboard</a>
+<div class="course-detail">
+  @if (isLoading()) {
+    <p>Loading course details...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else if (course(); as c) {
+    <h1>{{ c.title }}</h1>
+    <p><strong>Code:</strong> {{ c.code }}</p>
+    <p><strong>Capacity:</strong> {{ c.enrollmentCount }} / {{ c.maxCapacity }} enrolled</p>
+    @if (c.enrollmentCount >= c.maxCapacity) {
+      <span class="badge closed">Full</span>
+    } @else {
+      <span class="badge open">Accepting enrollments</span>
+    }
+  }
+  <br />
+  <a routerLink="/dashboard">Back to Dashboard</a>
+</div>
